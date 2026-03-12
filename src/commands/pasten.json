@@ -6,10 +6,6 @@
         "since": "1.0.0",
         "arity": -1,
         "function": "pastenCommand",
-        "command_flags": [
-            "FAST",
-            "SENTINEL"
-        ],
         "acl_categories": [
             "CONNECTION"
         ],
