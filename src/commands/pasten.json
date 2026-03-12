@@ -1,0 +1,20 @@
+{
+    "PASTEN": {
+        "summary": "Returns the best number",
+        "complexity": "O(1)",
+        "group": "connection",
+        "since": "1.0.0",
+        "arity": -1,
+        "function": "pastenCommand",
+        "command_flags": [
+            "FAST",
+            "SENTINEL"
+        ],
+        "acl_categories": [
+            "CONNECTION"
+        ],
+        "reply_schema": {
+            "const": "331"
+        }
+    }
+}

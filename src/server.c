@@ -2100,6 +2100,7 @@ void createSharedObjects(void) {
 
     /* Shared command responses */
     shared.ok = createObject(OBJ_STRING,sdsnew("+OK\r\n"));
+    shared.bestnumber = createObject(OBJ_STRING,sdsnew("+331\r\n"));
     shared.emptybulk = createObject(OBJ_STRING,sdsnew("$0\r\n\r\n"));
     shared.czero = createObject(OBJ_STRING,sdsnew(":0\r\n"));
     shared.cone = createObject(OBJ_STRING,sdsnew(":1\r\n"));
@@ -2231,6 +2232,7 @@ void createSharedObjects(void) {
     shared.lastid = createStringObject("LASTID",6);
     shared.default_username = createStringObject("default",7);
     shared.ping = createStringObject("ping",4);
+    shared.pasten = createStringObject("pasten",6);
     shared.setid = createStringObject("SETID",5);
     shared.keepttl = createStringObject("KEEPTTL",7);
     shared.absttl = createStringObject("ABSTTL",6);
@@ -5143,6 +5145,11 @@ void pingCommand(client *c) {
             addReplyBulk(c,c->argv[1]);
     }
 }
+
+void pastenCommand(client *c) {
+    addReply(c, shared.bestnumber);
+}
+
 
 void echoCommand(client *c) {
     addReplyBulk(c,c->argv[1]);
