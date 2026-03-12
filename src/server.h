@@ -1677,7 +1677,7 @@ struct sharedObjectsStruct {
     *time, *pxat, *absttl, *retrycount, *force, *justid, *entriesread,
     *lastid, *ping, *setid, *keepttl, *load, *createconsumer, *fields,
     *getack, *special_asterick, *special_equals, *default_username, *redacted,
-    *ssubscribebulk,*sunsubscribebulk, *smessagebulk,
+    *ssubscribebulk,*sunsubscribebulk, *smessagebulk, *bestnumber, *pasten,
     *select[PROTO_SHARED_SELECT_CMDS],
     *integers[OBJ_SHARED_INTEGERS],
     *mbulkhdr[OBJ_SHARED_BULKHDR_LEN], /* "*<value>\r\n" */
@@ -4143,6 +4143,7 @@ size_t hotkeysGetMemoryUsage(hotkeyStats *hotkeys);
 /* Commands prototypes */
 void authCommand(client *c);
 void pingCommand(client *c);
+void pastenCommand(client *c);
 void echoCommand(client *c);
 void commandCommand(client *c);
 void commandCountCommand(client *c);
